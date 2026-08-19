@@ -1,0 +1,16 @@
+join testymctestface (Res://icon) center
+testymctestface: This is a test.
+testymctestface: I am testing dialogic. Cool!
+testymctestface: Do you agree to surrender your soul?
+- I agree
+	set {response} = "yes"
+- Nope!
+	set {response} = "no"
+- I don't know
+	set {response} = "idk"
+if {response} == "yes":
+	testymctestface: I'll take your soul now!
+elif {response} == "no":
+	testymctestface: That's too bad!
+else:
+	testymctestface: Uh what do you mean you don't know?

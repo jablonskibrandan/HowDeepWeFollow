@@ -1,0 +1,104 @@
+[gd_scene format=3 uid="uid://cqow47bch5ocs"]
+
+[ext_resource type="Script" uid="uid://c7o3uy7gnifcm" path="res://scripts/ClickMovePlayer.gd" id="1_ig7tw"]
+[ext_resource type="Script" uid="uid://cfkn5mov3a8bx" path="res://scripts/player_resources.gd" id="2_0wfyh"]
+[ext_resource type="Script" uid="uid://bdpd5pbdueqe3" path="res://scripts/player_hud.gd" id="3_sugp2"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_dmehe"]
+size = Vector2(32, 32)
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_jyhfs"]
+bg_color = Color(0, 0, 0, 1)
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_tbgi4"]
+bg_color = Color(0.22280863, 0.61085445, 1, 1)
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_tefeu"]
+bg_color = Color(0, 0, 0, 1)
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_o6xl0"]
+bg_color = Color(0.8962353, 0.4703309, 0, 1)
+
+[node name="Main" type="Node2D" unique_id=1961031209]
+
+[node name="Background" type="ColorRect" parent="." unique_id=71876601]
+offset_right = 1152.0
+offset_bottom = 648.0
+mouse_filter = 2
+color = Color(0, 0.8117647, 0.03137255, 1)
+
+[node name="Player" type="CharacterBody2D" parent="." unique_id=173905300 node_paths=PackedStringArray("click_marker", "player_resources")]
+position = Vector2(576, 324)
+script = ExtResource("1_ig7tw")
+move_speed = 150.0
+click_marker = NodePath("../ClickMarker")
+player_resources = NodePath("PlayerResources")
+
+[node name="Polygon2D" type="Polygon2D" parent="Player" unique_id=1583321117]
+polygon = PackedVector2Array(-16, -16, 16, -16, 16, 16, -16, 16)
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Player" unique_id=881681869]
+shape = SubResource("RectangleShape2D_dmehe")
+
+[node name="Camera2D" type="Camera2D" parent="Player" unique_id=124098845]
+process_callback = 0
+position_smoothing_enabled = true
+
+[node name="PlayerResources" type="Node" parent="Player" unique_id=646776898]
+script = ExtResource("2_0wfyh")
+drain_per_second = 5.0
+gain_per_second = 0.8
+
+[node name="ClickMarker" type="Node2D" parent="." unique_id=63500397]
+visible = false
+
+[node name="Line2D" type="Line2D" parent="ClickMarker" unique_id=1951764764]
+points = PackedVector2Array(-10, -10, 10, 10)
+width = 4.0
+default_color = Color(1, 0, 0, 1)
+
+[node name="Line2D2" type="Line2D" parent="ClickMarker" unique_id=236355986]
+points = PackedVector2Array(-10, 10, 10, -10)
+width = 4.0
+default_color = Color(1, 0, 0, 1)
+
+[node name="PlayerHud" type="CanvasLayer" parent="." unique_id=1881139868 node_paths=PackedStringArray("player_resources", "oxygen_bar", "oxygen_label", "awareness_bar", "awareness_label")]
+script = ExtResource("3_sugp2")
+player_resources = NodePath("../Player/PlayerResources")
+oxygen_bar = NodePath("MarginContainer/VBoxContainer/OxygenContainer/OxygenBar")
+oxygen_label = NodePath("MarginContainer/VBoxContainer/OxygenContainer/OxygenLabel")
+awareness_bar = NodePath("MarginContainer/VBoxContainer/AwarenessContainer/AwarenessBar")
+awareness_label = NodePath("MarginContainer/VBoxContainer/AwarenessContainer/AwarenessLabel")
+
+[node name="MarginContainer" type="MarginContainer" parent="PlayerHud" unique_id=1660578461]
+offset_right = 40.0
+offset_bottom = 40.0
+
+[node name="VBoxContainer" type="VBoxContainer" parent="PlayerHud/MarginContainer" unique_id=664748234]
+layout_mode = 2
+
+[node name="OxygenContainer" type="VBoxContainer" parent="PlayerHud/MarginContainer/VBoxContainer" unique_id=300891580]
+layout_mode = 2
+
+[node name="OxygenLabel" type="Label" parent="PlayerHud/MarginContainer/VBoxContainer/OxygenContainer" unique_id=121775224]
+layout_mode = 2
+
+[node name="OxygenBar" type="ProgressBar" parent="PlayerHud/MarginContainer/VBoxContainer/OxygenContainer" unique_id=576599289]
+custom_minimum_size = Vector2(350, 24)
+layout_mode = 2
+theme_override_styles/background = SubResource("StyleBoxFlat_jyhfs")
+theme_override_styles/fill = SubResource("StyleBoxFlat_tbgi4")
+show_percentage = false
+
+[node name="AwarenessContainer" type="VBoxContainer" parent="PlayerHud/MarginContainer/VBoxContainer" unique_id=2100871427]
+layout_mode = 2
+
+[node name="AwarenessLabel" type="Label" parent="PlayerHud/MarginContainer/VBoxContainer/AwarenessContainer" unique_id=1848264895]
+layout_mode = 2
+
+[node name="AwarenessBar" type="ProgressBar" parent="PlayerHud/MarginContainer/VBoxContainer/AwarenessContainer" unique_id=501835463]
+custom_minimum_size = Vector2(350, 24)
+layout_mode = 2
+theme_override_styles/background = SubResource("StyleBoxFlat_tefeu")
+theme_override_styles/fill = SubResource("StyleBoxFlat_o6xl0")
+show_percentage = false

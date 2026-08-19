@@ -1,0 +1,6 @@
+[gd_scene format=3 uid="uid://q3nnuop6qpio"]
+
+[ext_resource type="Script" uid="uid://ljm687w047ho" path="res://scripts/test_dialogic_scene.gd" id="1_gvt0r"]
+
+[node name="TestDialogicScene" type="Node2D" unique_id=2122145024]
+script = ExtResource("1_gvt0r")
